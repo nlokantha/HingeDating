@@ -1,18 +1,19 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { AppThemeProvider } from "@/theme/theme-provider";
+import { Stack, ThemeProvider } from "expo-router";
+import { useFonts } from "expo-font";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+   const [loaded] = useFonts({
+    "SFRounded-Regular": require("../../assets/fonts/sf-rounded/regular.otf"),
+    "SFRounded-Medium": require("../../assets/fonts/sf-rounded/medium.otf"),
+    "SFRounded-Bold": require("../../assets/fonts/sf-rounded/bold.otf"),
+  });
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AppThemeProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    </AppThemeProvider>
   );
 }
